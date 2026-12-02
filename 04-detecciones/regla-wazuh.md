@@ -93,6 +93,8 @@ Qué tendría que cambiar para detectar el comportamiento y no el indicador: en 
 
 En esta practica comenzamos creando una regla adaptada a mi analisis de malware, de forma que podamos prevenir y detectar ataques de los equiṕos de la organización, en este caso del malware “Stop”, usamos un parametro de level 12 dentro de la regla para indicar que es urgente que alerte cuando detecte un ataque interno de este tipo. Al terminar de crear la regla se creo un Log ficticio controlado que al correr la prueba nos entrego un archivo en formato JSON en el cual podemos ver los detalles del log-in. Esta regla nos ayudara a detectar con este formato los posibles ataques que se generen y a capturar los detalles en este formato. 
 
+Para NOVA esto significa que, si una administrativa abre el adjunto con stop, el colegio se podría enterar cuando el malware crea su tarea programada, en la etapa 5, y no hasta que alguien encuentre la nota de rescate cuando los expedientes y los reportes psicopedagógicos ya están cifrados. Pero hoy la regla no tendría de dónde leer: ninguna computadora del colegio manda sus eventos de Windows a Wazuh y nadie revisaría la alerta, así que primero NOVA tiene que conectar esos equipos y nombrar a alguien que atienda las alertas de nivel 12.
+
 ## Dudas que me quedaron
 
 - Mi salida del logtest no muestra la fase 3, así que no tengo la prueba de que la regla 100207 disparó. Quiero entender si fue porque la línea se decodificó como json y no como evento de Windows.
