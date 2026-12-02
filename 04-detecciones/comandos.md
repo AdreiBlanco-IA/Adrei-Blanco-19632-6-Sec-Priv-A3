@@ -5,16 +5,42 @@ configuración del ejercicio.
 
 ## Tabla de comandos
 
+Un renglón por cada comando que usé en los veinticuatro ejercicios. Lo hice en mi Mac, por eso para el
+hash uso `shasum -a 256`, que es lo que en Linux hace `sha256sum`.
+
 | comando | para qué sirve | ejemplo que corrí |
 |---|---|---|
-| wc -l | contar líneas | wc -l < registros/auth.log |
-| grep -c | contar cuántas líneas contienen un texto | grep -c "Failed password" registros/auth.log |
-| grep -oE | sacar solo la parte del texto que hace match con un patrón, por ejemplo una IP | grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" registros/auth.log |
-| sort y uniq -c | ordenar los valores y después contar cuántas veces se repite cada uno | grep "Failed password" registros/auth.log \| grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" \| sort \| uniq -c \| sort -rn |
-| cut | sacar una columna de un archivo separado por comas | cut -d, -f3 documentos/empleados.csv \| sort -u |
-| find | buscar archivos por nombre en todo un árbol de carpetas | find . -name "*.log" \| wc -l |
-| file | ver de qué tipo es un archivo de verdad, sin fiarse de la extensión | file documentos/reporte.txt |
-| sha256sum | calcular el hash de un archivo, para poder demostrar después que nadie lo modificó | grep "45.83.12.7" registros/auth.log > evidencia-45.83.12.7.log && sha256sum evidencia-45.83.12.7.log |
+| `pwd` | saber en qué carpeta estoy (ejercicio 1) | `pwd` |
+| `whoami` | saber con qué usuario estoy trabajando (ejercicio 1) | `whoami` |
+| `ls -lah` | listar todo, también lo escondido que empieza con punto, con tamaños que se entienden (ejercicio 2) | `ls -lah` |
+| `cat` | mostrar lo que tiene un archivo (ejercicio 3) | `cat .oculto/premio.txt` |
+| `mkdir -p` | crear varias carpetas una dentro de otra con un solo comando (ejercicio 4) | `mkdir -p evidencias/2026/sep` |
+| `cd` y `cd -` | entrar a una carpeta y regresar a la carpeta donde estaba antes (ejercicio 4) | `cd evidencias/2026/sep && cd -` |
+| `wc -l` | contar líneas (ejercicio 5) | `wc -l < registros/auth.log` |
+| `head` | ver solo las primeras líneas de un archivo (ejercicios 6 y 14) | `head -2 registros/auth.log` |
+| `tail` | ver solo las últimas líneas de un archivo (ejercicios 6 y 14) | `tail -2 registros/auth.log` |
+| `tail -n +2` | mostrar desde la segunda línea, para quitar el encabezado de un CSV (ejercicio 17) | `tail -n +2 documentos/empleados.csv` |
+| `grep -n` | buscar un texto y decir en qué número de línea está (ejercicio 7) | `grep -n "90" documentos/politica.txt` |
+| `find -size` | buscar un archivo por su tamaño exacto sin saber cómo se llama (ejercicio 8) | `find . -type f -size 1033c` |
+| `file` | ver de qué tipo es un archivo de verdad, sin fiarse de la extensión (ejercicio 9) | `file documentos/reporte.txt` |
+| `find -type f` | listar solo archivos, sin carpetas, en todo el árbol (ejercicio 10) | `find . -type f -not -name .DS_Store \| wc -l` |
+| `grep -c` | contar cuántas líneas contienen un texto (ejercicios 11 y 12) | `grep -c "Failed password" registros/auth.log` |
+| `grep` | quedarme solo con las líneas que tienen un texto (ejercicios 21, 22 y 23) | `grep "Accepted" registros/auth.log` |
+| `\|` | pasar lo que sale de un comando al siguiente, para encadenarlos (desde el ejercicio 13) | `grep "bruno" registros/auth.log \| grep "sudo"` |
+| `grep -oE` | sacar solo la parte del texto que hace match con un patrón, por ejemplo un usuario o una IP (ejercicios 13, 19 y 20) | `grep "Failed password" registros/auth.log \| grep -oE "for (invalid user )?[a-z]+" \| grep -oE "[a-z]+$" \| sort -u` |
+| `cut -c` | sacar un pedazo de cada línea por posición, por ejemplo la hora (ejercicios 14 y 15) | `grep "Failed password" registros/auth.log \| cut -c8-12` |
+| `cut -d, -f` | sacar una columna de un archivo separado por comas (ejercicio 17) | `tail -n +2 documentos/empleados.csv \| cut -d, -f3 \| sort -u` |
+| `sort -u` | ordenar y quitar los repetidos, para ver los valores distintos (ejercicios 13, 17 y 20) | `grep "Failed password" registros/auth.log \| grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" \| sort -u \| wc -l` |
+| `sort` y `uniq -c` | ordenar los valores y después contar cuántas veces se repite cada uno. Sin ordenar antes, `uniq -c` cuenta mal (ejercicios 15 y 19) | `grep "Failed password" registros/auth.log \| grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" \| sort \| uniq -c \| sort -rn` |
+| `sort -rn` | ordenar de mayor a menor por número, para que lo que más se repite quede arriba (ejercicios 15 y 19) | `grep "Failed password" registros/auth.log \| cut -c8-12 \| sort \| uniq -c \| sort -rn \| head -1` |
+| `grep -rl` | buscar un texto en todos los archivos de todas las carpetas y decir solo en cuáles está (ejercicio 16) | `grep -rl "SOC" .` |
+| `find -name` | buscar archivos por nombre en todo un árbol de carpetas (ejercicio 18) | `find . -name "*.log" \| wc -l` |
+| `>` | guardar en un archivo lo que sale de un comando (ejercicio 24) | `grep "45.83.12.7" registros/auth.log > evidencia-ip-atacante.txt` |
+| `shasum -a 256` | calcular el hash de un archivo, para poder demostrar después que nadie lo modificó (ejercicio 24) | `shasum -a 256 evidencia-ip-atacante.txt > evidencia-ip-atacante.sha256` |
+| `shasum -a 256 -c` | comprobar que el archivo sigue igual que cuando le saqué el hash. Dice `OK` o `FAILED` | `shasum -a 256 -c evidencia-ip-atacante.sha256` |
+
+La evidencia del ejercicio 24 está en esta carpeta: `evidencia-ip-atacante.txt`, con 61 líneas, y su hash
+en `evidencia-ip-atacante.sha256`. También está la copia del registro completo, `auth.log`.
 
 ## Las cuatro preguntas
 

@@ -1,0 +1,82 @@
+Sep 15 06:12:03 servidor sshd[900]: Accepted publickey for ana from 192.168.10.20 port 39880 ssh2
+Sep 15 07:00:00 servidor sshd[1000]: Failed password for invalid user admin from 45.83.12.7 port 40000 ssh2
+Sep 15 07:01:07 servidor sshd[1001]: Failed password for invalid user admin from 45.83.12.7 port 40001 ssh2
+Sep 15 07:02:14 servidor sshd[1002]: Failed password for invalid user admin from 45.83.12.7 port 40002 ssh2
+Sep 15 07:03:11 servidor sshd[2001]: Failed password for root from 192.168.10.55 port 41001 ssh2
+Sep 15 07:03:21 servidor sshd[1003]: Failed password for invalid user admin from 45.83.12.7 port 40003 ssh2
+Sep 15 07:04:28 servidor sshd[1004]: Failed password for invalid user admin from 45.83.12.7 port 40004 ssh2
+Sep 15 07:05:13 servidor sshd[2501]: Failed password for invalid user oracle from 203.0.113.9 port 42001 ssh2
+Sep 15 07:05:35 servidor sshd[1005]: Failed password for invalid user admin from 45.83.12.7 port 40005 ssh2
+Sep 15 07:06:22 servidor sshd[2002]: Failed password for root from 192.168.10.55 port 41002 ssh2
+Sep 15 07:06:42 servidor sshd[1006]: Failed password for invalid user admin from 45.83.12.7 port 40006 ssh2
+Sep 15 07:07:49 servidor sshd[1007]: Failed password for invalid user admin from 45.83.12.7 port 40007 ssh2
+Sep 15 07:08:56 servidor sshd[1008]: Failed password for invalid user admin from 45.83.12.7 port 40008 ssh2
+Sep 15 07:09:03 servidor sshd[1009]: Failed password for invalid user admin from 45.83.12.7 port 40009 ssh2
+Sep 15 07:09:33 servidor sshd[2003]: Failed password for root from 192.168.10.55 port 41003 ssh2
+Sep 15 07:10:10 servidor sshd[1010]: Failed password for invalid user admin from 45.83.12.7 port 40010 ssh2
+Sep 15 07:10:26 servidor sshd[2502]: Failed password for invalid user oracle from 203.0.113.9 port 42002 ssh2
+Sep 15 07:11:17 servidor sshd[1011]: Failed password for invalid user admin from 45.83.12.7 port 40011 ssh2
+Sep 15 07:12:24 servidor sshd[1012]: Failed password for invalid user admin from 45.83.12.7 port 40012 ssh2
+Sep 15 07:12:44 servidor sshd[2004]: Failed password for root from 192.168.10.55 port 41004 ssh2
+Sep 15 07:13:31 servidor sshd[1013]: Failed password for invalid user admin from 45.83.12.7 port 40013 ssh2
+Sep 15 07:14:38 servidor sshd[1014]: Failed password for invalid user admin from 45.83.12.7 port 40014 ssh2
+Sep 15 07:15:39 servidor sshd[2503]: Failed password for invalid user oracle from 203.0.113.9 port 42003 ssh2
+Sep 15 07:15:45 servidor sshd[1015]: Failed password for invalid user admin from 45.83.12.7 port 40015 ssh2
+Sep 15 07:15:55 servidor sshd[2005]: Failed password for root from 192.168.10.55 port 41005 ssh2
+Sep 15 07:16:52 servidor sshd[1016]: Failed password for invalid user admin from 45.83.12.7 port 40016 ssh2
+Sep 15 07:17:59 servidor sshd[1017]: Failed password for invalid user admin from 45.83.12.7 port 40017 ssh2
+Sep 15 07:18:06 servidor sshd[1018]: Failed password for invalid user admin from 45.83.12.7 port 40018 ssh2
+Sep 15 07:18:06 servidor sshd[2006]: Failed password for root from 192.168.10.55 port 41006 ssh2
+Sep 15 07:19:13 servidor sshd[1019]: Failed password for invalid user admin from 45.83.12.7 port 40019 ssh2
+Sep 15 07:20:20 servidor sshd[1020]: Failed password for invalid user admin from 45.83.12.7 port 40020 ssh2
+Sep 15 07:20:52 servidor sshd[2504]: Failed password for invalid user oracle from 203.0.113.9 port 42004 ssh2
+Sep 15 07:21:17 servidor sshd[2007]: Failed password for root from 192.168.10.55 port 41007 ssh2
+Sep 15 07:21:27 servidor sshd[1021]: Failed password for invalid user admin from 45.83.12.7 port 40021 ssh2
+Sep 15 07:22:34 servidor sshd[1022]: Failed password for invalid user admin from 45.83.12.7 port 40022 ssh2
+Sep 15 07:23:41 servidor sshd[1023]: Failed password for invalid user admin from 45.83.12.7 port 40023 ssh2
+Sep 15 07:24:28 servidor sshd[2008]: Failed password for root from 192.168.10.55 port 41008 ssh2
+Sep 15 07:24:48 servidor sshd[1024]: Failed password for invalid user admin from 45.83.12.7 port 40024 ssh2
+Sep 15 07:25:05 servidor sshd[2505]: Failed password for invalid user oracle from 203.0.113.9 port 42005 ssh2
+Sep 15 07:25:55 servidor sshd[1025]: Failed password for invalid user admin from 45.83.12.7 port 40025 ssh2
+Sep 15 07:26:02 servidor sshd[1026]: Failed password for invalid user admin from 45.83.12.7 port 40026 ssh2
+Sep 15 07:27:09 servidor sshd[1027]: Failed password for invalid user admin from 45.83.12.7 port 40027 ssh2
+Sep 15 07:27:39 servidor sshd[2009]: Failed password for root from 192.168.10.55 port 41009 ssh2
+Sep 15 07:28:16 servidor sshd[1028]: Failed password for invalid user admin from 45.83.12.7 port 40028 ssh2
+Sep 15 07:29:23 servidor sshd[1029]: Failed password for invalid user admin from 45.83.12.7 port 40029 ssh2
+Sep 15 07:30:18 servidor sshd[2506]: Failed password for invalid user oracle from 203.0.113.9 port 42006 ssh2
+Sep 15 07:30:30 servidor sshd[1030]: Failed password for invalid user admin from 45.83.12.7 port 40030 ssh2
+Sep 15 07:30:50 servidor sshd[2010]: Failed password for root from 192.168.10.55 port 41010 ssh2
+Sep 15 07:31:37 servidor sshd[1031]: Failed password for invalid user admin from 45.83.12.7 port 40031 ssh2
+Sep 15 07:32:44 servidor sshd[1032]: Failed password for invalid user admin from 45.83.12.7 port 40032 ssh2
+Sep 15 07:33:01 servidor sshd[2011]: Failed password for root from 192.168.10.55 port 41011 ssh2
+Sep 15 07:33:51 servidor sshd[1033]: Failed password for invalid user admin from 45.83.12.7 port 40033 ssh2
+Sep 15 07:34:58 servidor sshd[1034]: Failed password for invalid user admin from 45.83.12.7 port 40034 ssh2
+Sep 15 07:35:05 servidor sshd[1035]: Failed password for invalid user admin from 45.83.12.7 port 40035 ssh2
+Sep 15 07:35:31 servidor sshd[2507]: Failed password for invalid user oracle from 203.0.113.9 port 42007 ssh2
+Sep 15 07:36:12 servidor sshd[1036]: Failed password for invalid user admin from 45.83.12.7 port 40036 ssh2
+Sep 15 07:36:12 servidor sshd[2012]: Failed password for root from 192.168.10.55 port 41012 ssh2
+Sep 15 07:37:19 servidor sshd[1037]: Failed password for invalid user admin from 45.83.12.7 port 40037 ssh2
+Sep 15 07:38:26 servidor sshd[1038]: Failed password for invalid user admin from 45.83.12.7 port 40038 ssh2
+Sep 15 07:39:33 servidor sshd[1039]: Failed password for invalid user admin from 45.83.12.7 port 40039 ssh2
+Sep 15 07:40:40 servidor sshd[1040]: Failed password for invalid user admin from 45.83.12.7 port 40040 ssh2
+Sep 15 07:41:47 servidor sshd[1041]: Failed password for invalid user admin from 45.83.12.7 port 40041 ssh2
+Sep 15 07:42:54 servidor sshd[1042]: Failed password for invalid user admin from 45.83.12.7 port 40042 ssh2
+Sep 15 07:43:01 servidor sshd[1043]: Failed password for invalid user admin from 45.83.12.7 port 40043 ssh2
+Sep 15 07:44:08 servidor sshd[1044]: Failed password for invalid user admin from 45.83.12.7 port 40044 ssh2
+Sep 15 07:45:15 servidor sshd[1045]: Failed password for invalid user admin from 45.83.12.7 port 40045 ssh2
+Sep 15 07:46:22 servidor sshd[1046]: Failed password for invalid user admin from 45.83.12.7 port 40046 ssh2
+Sep 15 07:47:29 servidor sshd[1047]: Failed password for invalid user admin from 45.83.12.7 port 40047 ssh2
+Sep 15 07:48:36 servidor sshd[1048]: Failed password for invalid user admin from 45.83.12.7 port 40048 ssh2
+Sep 15 07:49:43 servidor sshd[1049]: Failed password for invalid user admin from 45.83.12.7 port 40049 ssh2
+Sep 15 07:50:50 servidor sshd[1050]: Failed password for invalid user admin from 45.83.12.7 port 40050 ssh2
+Sep 15 07:51:57 servidor sshd[1051]: Failed password for invalid user admin from 45.83.12.7 port 40051 ssh2
+Sep 15 07:52:04 servidor sshd[1052]: Failed password for invalid user admin from 45.83.12.7 port 40052 ssh2
+Sep 15 07:53:11 servidor sshd[1053]: Failed password for invalid user admin from 45.83.12.7 port 40053 ssh2
+Sep 15 07:54:18 servidor sshd[1054]: Failed password for invalid user admin from 45.83.12.7 port 40054 ssh2
+Sep 15 07:55:25 servidor sshd[1055]: Failed password for invalid user admin from 45.83.12.7 port 40055 ssh2
+Sep 15 07:56:32 servidor sshd[1056]: Failed password for invalid user admin from 45.83.12.7 port 40056 ssh2
+Sep 15 07:57:39 servidor sshd[1057]: Failed password for invalid user admin from 45.83.12.7 port 40057 ssh2
+Sep 15 07:58:46 servidor sshd[1058]: Failed password for invalid user admin from 45.83.12.7 port 40058 ssh2
+Sep 15 07:59:53 servidor sshd[1059]: Failed password for invalid user admin from 45.83.12.7 port 40059 ssh2
+Sep 15 08:14:22 servidor sshd[3001]: Accepted password for bruno from 45.83.12.7 port 43110 ssh2
+Sep 15 08:15:41 servidor sudo[3010]: bruno : TTY=pts/0 ; PWD=/home/bruno ; USER=root ; COMMAND=/bin/cat /etc/shadow
