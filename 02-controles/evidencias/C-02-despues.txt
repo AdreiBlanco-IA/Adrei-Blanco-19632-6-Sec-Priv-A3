@@ -1,0 +1,73 @@
+# C-02 · Evidencia DESPUÉS · respaldo semanal en un disco que se desconecta
+# Equipo: nova-servidor · Ubuntu 24.04.5 LTS · 2026-12-01 20:22:47 CST
+
+## 1. El disco de respaldo: un disco aparte, que solo se conecta mientras copia
+$ mkdir -p /var/lib/nova && truncate -s 2G /var/lib/nova/disco-externo.img && mkfs.ext4 -q -L RESPALDO /var/lib/nova/disco-externo.img && chmod 600 /var/lib/nova/disco-externo.img && ls -l /var/lib/nova/
+total 66712
+-rw------- 1 root root 2147483648 Dec  1 20:22 disco-externo.img
+
+## 2. El programa de respaldo
+$ cat /usr/local/sbin/respaldo-nova
+#!/bin/bash
+# Respaldo semanal de expedientes, fotografías y reportes psicopedagógicos de NOVA.
+# Conecta el disco, copia, sella con hash y lo vuelve a desconectar.
+set -euo pipefail
+DISCO=/var/lib/nova/disco-externo.img
+PUNTO=/mnt/respaldo
+ORIGEN=/srv/nova/archivos
+FECHA=$(date +%Y%m%d-%H%M%S)
+mkdir -p "$PUNTO"
+mount -o loop "$DISCO" "$PUNTO"
+trap 'umount "$PUNTO"' EXIT
+cd "$ORIGEN"
+find . -type f -exec sha256sum {} + | sort -k2 > "$PUNTO/manifiesto-$FECHA.sha256"
+tar -czpf "$PUNTO/respaldo-$FECHA.tar.gz" -C "$ORIGEN" .
+( cd "$PUNTO" && sha256sum "respaldo-$FECHA.tar.gz" > "respaldo-$FECHA.tar.gz.sha256" )
+N=$(wc -l < "$PUNTO/manifiesto-$FECHA.sha256")
+echo "$(date '+%F %T') respaldo-$FECHA.tar.gz $N archivos" >> /var/log/respaldo-nova.log
+sync
+
+## 3. La tarea programada: cada viernes a las 15:00
+$ cat /etc/systemd/system/respaldo-nova.service /etc/systemd/system/respaldo-nova.timer
+[Unit]
+Description=Respaldo semanal de los archivos de NOVA a un disco que se desconecta
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/respaldo-nova
+[Unit]
+Description=Corre el respaldo de NOVA cada viernes a las 15:00
+
+[Timer]
+OnCalendar=Fri *-*-* 15:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
+$ systemctl daemon-reload && systemctl enable --now respaldo-nova.timer
+Created symlink /etc/systemd/system/timers.target.wants/respaldo-nova.timer → /etc/systemd/system/respaldo-nova.timer.
+
+$ systemctl list-timers --all --no-pager | grep -E 'NEXT|respaldo'
+NEXT                            LEFT LAST PASSED UNIT                           ACTIVATES
+Fri 2026-12-04 15:00:00 CST   2 days -         - respaldo-nova.timer            respaldo-nova.service
+
+## 4. Primer respaldo, lanzado a mano con el mismo servicio que usa la tarea programada
+$ systemctl start respaldo-nova.service && systemctl status respaldo-nova.service --no-pager | head -6
+○ respaldo-nova.service - Respaldo semanal de los archivos de NOVA a un disco que se desconecta
+     Loaded: loaded (/etc/systemd/system/respaldo-nova.service; static)
+    Drop-In: /run/systemd/system/service.d
+             └─zzz-lxc-service.conf
+     Active: inactive (dead) since Tue 2026-12-01 20:22:48 CST; 4ms ago
+TriggeredBy: ● respaldo-nova.timer
+
+$ cat /var/log/respaldo-nova.log
+2026-12-01 20:22:48 respaldo-20261201-202248.tar.gz 311 archivos
+
+## 5. Al terminar, el disco quedó desconectado
+$ findmnt /mnt/respaldo || echo 'el disco de respaldo NO está conectado'
+el disco de respaldo NO está conectado
+
+$ ls -A /mnt/respaldo; echo "archivos visibles en /mnt/respaldo: $(ls -A /mnt/respaldo | wc -l)"
+archivos visibles en /mnt/respaldo: 0
+

@@ -1,0 +1,32 @@
+# Preparación · el servidor de archivos como lo describe la ficha de NOVA
+# Equipo: nova-servidor · Ubuntu 24.04.5 LTS · 2026-12-01 20:21:56 CST
+
+$ groupadd maestras
+
+$ for n in $(seq -w 1 14); do useradd -m -s /bin/bash -G maestras maestra$n; done; echo 'catorce maestras titulares creadas'
+catorce maestras titulares creadas
+
+$ useradd -m -s /bin/bash -G maestras psicopedagoga1; useradd -m -s /bin/bash -G maestras psicopedagoga2; echo 'dos psicopedagogas creadas'
+dos psicopedagogas creadas
+
+$ useradd -m -s /bin/bash direccion; echo 'cuenta de la dirección creada'
+cuenta de la dirección creada
+
+$ mkdir -p /srv/nova/archivos/expedientes /srv/nova/archivos/fotografias /srv/nova/archivos/reportes-psicopedagogicos
+
+$ for i in $(seq -w 1 30); do echo "Reporte psicopedagógico de prueba del alumno $i. Sin datos reales." > /srv/nova/archivos/reportes-psicopedagogicos/alumno-$i.txt; done
+
+$ for i in $(seq -w 1 240); do echo "Expediente de prueba del alumno $i. Contacto, salud y quién lo recoge. Sin datos reales." > /srv/nova/archivos/expedientes/alumno-$i.txt; done
+
+$ for i in $(seq -w 1 40); do head -c 20000 /dev/urandom > /srv/nova/archivos/fotografias/foto-$i.jpg; done
+
+$ chown -R root:maestras /srv/nova/archivos; chmod -R 2775 /srv/nova/archivos; find /srv/nova/archivos -type f -exec chmod 664 {} +
+
+$ ls -ld /srv/nova/archivos/*
+drwxrwsr-x 1 root maestras 6720 Dec  1 20:21 /srv/nova/archivos/expedientes
+drwxrwsr-x 1 root maestras  880 Dec  1 20:21 /srv/nova/archivos/fotografias
+drwxrwsr-x 1 root maestras  780 Dec  1 20:21 /srv/nova/archivos/reportes-psicopedagogicos
+
+$ find /srv/nova/archivos -type f | wc -l
+310
+

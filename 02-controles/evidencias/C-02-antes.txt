@@ -1,0 +1,27 @@
+# C-02 · Evidencia ANTES · ¿existe algún respaldo de expedientes, fotos y reportes?
+# Equipo: nova-servidor · Ubuntu 24.04.5 LTS · 2026-12-01 20:22:32 CST
+
+$ systemctl list-timers --all --no-pager | grep -i respaldo || echo 'ninguna tarea programada de respaldo'
+ninguna tarea programada de respaldo
+
+$ crontab -l; ls /etc/cron.d /etc/cron.daily /etc/cron.weekly
+no crontab for root
+/etc/cron.d:
+e2scrub_all
+
+/etc/cron.daily:
+apt-compat
+dpkg
+logrotate
+
+/etc/cron.weekly:
+
+$ find / -xdev \( -name '*respaldo*' -o -name '*.tar.gz' \) -not -path '/proc/*' -not -path '/usr/*' 2>/dev/null | head; echo "archivos de respaldo encontrados: $(find / -xdev \( -name '*respaldo*' -o -name '*.tar.gz' \) -not -path '/proc/*' -not -path '/usr/*' 2>/dev/null | wc -l)"
+archivos de respaldo encontrados: 0
+
+$ findmnt /mnt/respaldo || echo 'no hay ningún disco de respaldo'
+no hay ningún disco de respaldo
+
+$ find /srv/nova/archivos -type f | wc -l
+311
+

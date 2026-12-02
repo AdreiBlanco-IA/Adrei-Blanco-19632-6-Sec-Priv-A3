@@ -1,0 +1,43 @@
+# C-01 · Prueba · intentar lo mismo que antes se podía
+# Equipo: nova-servidor · Ubuntu 24.04.5 LTS · 2026-12-01 20:22:17 CST
+
+## 1. La misma maestra titular intenta abrir el mismo reporte
+$ sudo -u maestra07 cat /srv/nova/archivos/reportes-psicopedagogicos/alumno-12.txt
+cat: /srv/nova/archivos/reportes-psicopedagogicos/alumno-12.txt: Permission denied
+[código de salida: 1]
+
+## 2. Intenta ver qué reportes hay en la carpeta
+$ sudo -u maestra07 ls /srv/nova/archivos/reportes-psicopedagogicos
+ls: cannot open directory '/srv/nova/archivos/reportes-psicopedagogicos': Permission denied
+[código de salida: 2]
+
+## 3. Intenta copiarlo a su carpeta
+$ sudo -u maestra07 cp /srv/nova/archivos/reportes-psicopedagogicos/alumno-12.txt /home/maestra07/alumno-12-otra-vez.txt
+cp: cannot stat '/srv/nova/archivos/reportes-psicopedagogicos/alumno-12.txt': Permission denied
+[código de salida: 1]
+
+## 4. Intenta dejar un archivo dentro de la carpeta
+$ sudo -u maestra07 touch /srv/nova/archivos/reportes-psicopedagogicos/prueba.txt
+touch: cannot touch '/srv/nova/archivos/reportes-psicopedagogicos/prueba.txt': Permission denied
+[código de salida: 1]
+
+## 5. Otra maestra distinta, para que no sea un caso suelto
+$ sudo -u maestra13 cat /srv/nova/archivos/reportes-psicopedagogicos/alumno-01.txt
+cat: /srv/nova/archivos/reportes-psicopedagogicos/alumno-01.txt: Permission denied
+[código de salida: 1]
+
+## 6. Las psicopedagogas siguen trabajando normal
+$ sudo -u psicopedagoga1 cat /srv/nova/archivos/reportes-psicopedagogicos/alumno-12.txt
+Reporte psicopedagógico de prueba del alumno 12. Sin datos reales.
+[código de salida: 0]
+
+$ sudo -u psicopedagoga2 bash -c 'umask 007; echo "Reporte nuevo de prueba. Sin datos reales." > /srv/nova/archivos/reportes-psicopedagogicos/alumno-31.txt' && ls -l /srv/nova/archivos/reportes-psicopedagogicos/alumno-31.txt
+-rw-rw---- 1 psicopedagoga2 psicopedagogia 43 Dec  1 20:22 /srv/nova/archivos/reportes-psicopedagogicos/alumno-31.txt
+[código de salida: 0]
+
+## 7. Lo que el control NO deshace: la copia que la maestra sacó antes sigue en su carpeta
+$ sudo -u maestra07 ls -l /home/maestra07/
+total 4
+-rw-rw-r-- 1 maestra07 maestra07 68 Dec  1 20:22 alumno-12.txt
+[código de salida: 0]
+

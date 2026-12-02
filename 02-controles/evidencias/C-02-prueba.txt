@@ -1,0 +1,80 @@
+# C-02 · Prueba · simular el cifrado de stop y recuperar todo desde el respaldo
+# Equipo: nova-servidor · Ubuntu 24.04.5 LTS · 2026-12-01 20:23:01 CST
+
+## 1. Estado antes del ataque simulado
+$ find /srv/nova/archivos -type f | wc -l
+311
+[código de salida: 0]
+
+$ cat /srv/nova/archivos/expedientes/alumno-118.txt
+Expediente de prueba del alumno 118. Contacto, salud y quién lo recoge. Sin datos reales.
+[código de salida: 0]
+
+## 2. Ataque simulado: se sobrescribe cada archivo con basura, se le agrega una extensión y se deja una nota de rescate, como hace stop
+$ for f in $(find /srv/nova/archivos -type f); do head -c 64 /dev/urandom > "$f" && mv "$f" "$f.cifrado"; done; echo 'Sus archivos fueron cifrados.' > /srv/nova/archivos/_readme.txt; echo 'ataque simulado terminado'
+ataque simulado terminado
+[código de salida: 0]
+
+$ ls /srv/nova/archivos/expedientes | head -3
+alumno-001.txt.cifrado
+alumno-002.txt.cifrado
+alumno-003.txt.cifrado
+[código de salida: 0]
+
+$ cat /srv/nova/archivos/expedientes/alumno-118.txt
+cat: /srv/nova/archivos/expedientes/alumno-118.txt: No such file or directory
+[código de salida: 1]
+
+## 3. El atacante busca el respaldo: el disco no está conectado, no hay nada que cifrar
+$ findmnt /mnt/respaldo || echo 'el disco de respaldo NO está conectado'
+el disco de respaldo NO está conectado
+[código de salida: 0]
+
+$ ls -A /mnt/respaldo | wc -l
+0
+[código de salida: 0]
+
+## 4. Restauración: se conecta el disco y se revisa que el respaldo no cambió
+$ mount -o loop,ro /var/lib/nova/disco-externo.img /mnt/respaldo && ls -l /mnt/respaldo
+total 844
+drwx------ 2 root root  16384 Dec  1 20:22 lost+found
+-rw-r--r-- 1 root root  29828 Dec  1 20:22 manifiesto-20261201-202248.sha256
+-rw-r--r-- 1 root root 807113 Dec  1 20:22 respaldo-20261201-202248.tar.gz
+-rw-r--r-- 1 root root     98 Dec  1 20:22 respaldo-20261201-202248.tar.gz.sha256
+[código de salida: 0]
+
+$ cd /mnt/respaldo && sha256sum -c respaldo-*.tar.gz.sha256
+respaldo-20261201-202248.tar.gz: OK
+[código de salida: 0]
+
+## 5. Se restaura en una carpeta aparte y se compara archivo por archivo contra el manifiesto del día del respaldo
+$ rm -rf /srv/nova/restauracion-prueba && mkdir -p /srv/nova/restauracion-prueba && tar -xzpf /mnt/respaldo/respaldo-*.tar.gz -C /srv/nova/restauracion-prueba && find /srv/nova/restauracion-prueba -type f | wc -l
+311
+[código de salida: 0]
+
+$ cd /srv/nova/restauracion-prueba && sha256sum -c /mnt/respaldo/manifiesto-*.sha256 | grep -c ': OK$'
+311
+[código de salida: 0]
+
+$ cd /srv/nova/restauracion-prueba && sha256sum -c --quiet /mnt/respaldo/manifiesto-*.sha256 && echo 'ningún archivo distinto al original'
+ningún archivo distinto al original
+[código de salida: 0]
+
+$ cat /srv/nova/restauracion-prueba/expedientes/alumno-118.txt
+Expediente de prueba del alumno 118. Contacto, salud y quién lo recoge. Sin datos reales.
+[código de salida: 0]
+
+## 6. Se reemplaza lo cifrado por lo restaurado y se desconecta el disco
+$ rm -rf /srv/nova/archivos && mv /srv/nova/restauracion-prueba /srv/nova/archivos && umount /mnt/respaldo && find /srv/nova/archivos -type f | wc -l
+311
+[código de salida: 0]
+
+$ ls -ld /srv/nova/archivos/reportes-psicopedagogicos && sudo -u maestra07 cat /srv/nova/archivos/reportes-psicopedagogicos/alumno-12.txt
+drwxrws--- 1 root psicopedagogia 806 Dec  1 20:22 /srv/nova/archivos/reportes-psicopedagogicos
+cat: /srv/nova/archivos/reportes-psicopedagogicos/alumno-12.txt: Permission denied
+[código de salida: 1]
+
+$ findmnt /mnt/respaldo || echo 'el disco de respaldo NO está conectado'
+el disco de respaldo NO está conectado
+[código de salida: 0]
+

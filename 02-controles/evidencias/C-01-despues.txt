@@ -1,0 +1,25 @@
+# C-01 · Evidencia DESPUÉS · la carpeta solo la abren las dos psicopedagogas
+# Equipo: nova-servidor · Ubuntu 24.04.5 LTS · 2026-12-01 20:22:17 CST
+
+## Lo que se aplicó
+$ groupadd psicopedagogia
+
+$ usermod -aG psicopedagogia psicopedagoga1 && usermod -aG psicopedagogia psicopedagoga2
+
+$ chown -R root:psicopedagogia /srv/nova/archivos/reportes-psicopedagogicos
+
+$ chmod 2770 /srv/nova/archivos/reportes-psicopedagogicos && find /srv/nova/archivos/reportes-psicopedagogicos -type f -exec chmod 660 {} +
+
+## Cómo quedó
+$ getent group psicopedagogia
+psicopedagogia:x:1018:psicopedagoga1,psicopedagoga2
+
+$ ls -ld /srv/nova/archivos/reportes-psicopedagogicos
+drwxrws--- 1 root psicopedagogia 780 Dec  1 20:21 /srv/nova/archivos/reportes-psicopedagogicos
+
+$ ls -l /srv/nova/archivos/reportes-psicopedagogicos | head -4
+total 120
+-rw-rw---- 1 root psicopedagogia 68 Dec  1 20:21 alumno-01.txt
+-rw-rw---- 1 root psicopedagogia 68 Dec  1 20:21 alumno-02.txt
+-rw-rw---- 1 root psicopedagogia 68 Dec  1 20:21 alumno-03.txt
+
